@@ -40,10 +40,10 @@ The browser prototype now includes a connected 12-mission campaign progression l
 - Mission progression increases enemy durability and varies patrol spawn positions across districts.
 - Each of the 12 campaign missions now loads its own tactical cover arrangement; cover affects movement and blocks incoming/outgoing fire.
 - Mission-specific health, ammunition and SMG pickups can be collected with the USE/interaction control.
-- Mission 12 now marks Viktor Saranov as a high-health final boss with a distinct visual and boss health bar.
+- Mission 12 includes the campaign's final confrontation framework; the final antagonist is currently labelled THE MASTERMIND in the story canon.
 - Final choices now lead to distinct ending narratives. The Ghost ending is secret and requires keeping the ledger copy hidden in Mission 4, telling Daria the identity truth in Mission 6, and preserving the evidence chain in Mission 11.
 - All 12 missions now have bilingual English/Hindi character dialogue sequences before their debriefs.
-- Viktor Saranov has a two-phase boss fight: his movement and firing rate increase below half health, and his projectiles deal heavier damage.
+- Earlier 2D prototype code still contains legacy Saranov boss references; these are not the approved final-antagonist identity and require a focused cleanup pass.
 - Timed reload animation/feedback; firing is disabled until the reload finishes.
 - Enemy line-of-sight checks respect cover, and enemies avoid walking directly through cover.
 - Enemy patrol movement, close-range pursuit, ranged attacks and visible enemy health bars.
@@ -64,4 +64,4 @@ This update changes campaign narrative text and boss naming, not the underlying 
 
 A first separate 3D browser prototype is available at [prototype-3d.html](prototype-3d.html). The main menu also links to it with **PLAY 3D BUILD**.
 
-Current 3D slice includes a third-person character, follow camera, rainy night street, buildings, neon lighting, street lamps, evidence markers, hostile NPCs, basic shooting, and keyboard/mouse/touch controls. It is an early vertical slice—not yet the complete campaign or final art quality. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. Browser playtesting and mobile performance testing are still outstanding.
+Current 3D slice includes a third-person character, follow camera, rainy night street, buildings, neon lighting, street lamps, evidence markers, hostile NPCs, raycast shooting, health and ammo HUD, pistol reload, mission extraction, and restart after failure. It supports keyboard/mouse/touch controls. It is an early vertical slice—not yet the complete campaign or final art quality. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. The 3D JavaScript passed a syntax-only check after removing its CDN import for parsing. Browser playtesting and mobile performance testing are still outstanding.
