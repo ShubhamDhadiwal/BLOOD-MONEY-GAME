@@ -13,8 +13,9 @@ Open `index.html` in a modern browser.
 
 ## Controls
 - Desktop: WASD / arrow keys to move, Shift to sprint, Space to fire, E to interact, R to reload, Q to switch pistol/SMG, X to dodge roll, Esc to pause.
-- Mobile: tap WEAPON to switch pistol/SMG; separate ammo pools are retained when switching.
-- Mobile: on-screen movement, USE, FIRE, DODGE and weapon-switch buttons.
+- Mobile 3D: portrait/vertical layout is supported; touch controls appear automatically on touch devices and narrow screens.
+- Mobile 3D: left-side movement pad, right-side FIRE / USE / CAR / RELOAD buttons, and drag on the open right-side area to look around.
+- Mobile 3D: CAR enters/exits the drivable vehicle; movement and camera controls remain touch-operated.
 
 ## Prototype features
 - Responsive browser canvas with a stylized rainy-night city.
@@ -64,4 +65,4 @@ This update changes campaign narrative text and boss naming, not the underlying 
 
 A first separate 3D browser prototype is available at [prototype-3d.html](prototype-3d.html). The main menu also links to it with **PLAY 3D BUILD**.
 
-Current 3D slice includes a third-person character, follow camera, rainy night street, buildings, neon lighting, street lamps, evidence markers, hostile NPCs, raycast shooting, health and ammo HUD, pistol reload, mission extraction, restart after failure, and a drivable street car with third-person vehicle camera and headlight beams. It supports keyboard/mouse/touch controls. It is an early vertical slice—not yet the complete campaign or final art quality. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. The 3D JavaScript passed syntax-only checks after removing its CDN import for parsing. Vehicle handling is implemented but still needs real browser playtesting and tuning. Browser playtesting and mobile performance testing are still outstanding.
+Current 3D slice includes a third-person character, follow camera, rainy night street, buildings, neon lighting, street lamps, evidence markers, hostile NPCs, raycast shooting, health and ammo HUD, pistol reload, mission extraction, restart after failure, and a drivable street car with third-person vehicle camera and headlight beams. It supports keyboard/mouse/touch controls. It is an early vertical slice—not yet the complete campaign or final art quality. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. The 3D JavaScript passed syntax-only checks after removing its CDN import for parsing. Vehicle handling is implemented but still needs real browser playtesting and tuning. Portrait mobile controls and touch camera-look support have been added; actual device testing remains outstanding. Browser playtesting and mobile performance testing are still outstanding.
