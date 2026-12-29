@@ -38,6 +38,7 @@ The browser prototype now includes a connected 12-mission campaign progression l
 - Dodge roll with a short damage-avoidance window and cooldown.
 - Switchable pistol and SMG, each with separate magazine/reserve ammo, different fire rates, projectile speeds and damage; selected weapon and ammo pools are saved.
 - Mission progression increases enemy durability and varies patrol spawn positions across districts.
+- Each of the 12 campaign missions now loads its own tactical cover arrangement; cover affects movement and blocks incoming/outgoing fire.
 - Timed reload animation/feedback; firing is disabled until the reload finishes.
 - Enemy line-of-sight checks respect cover, and enemies avoid walking directly through cover.
 - Enemy patrol movement, close-range pursuit, ranged attacks and visible enemy health bars.
