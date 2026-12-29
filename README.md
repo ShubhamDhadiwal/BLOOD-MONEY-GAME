@@ -12,8 +12,8 @@ Open `index.html` in a modern browser.
 4. Save. GitHub will publish a URL after deployment finishes.
 
 ## Controls
-- Desktop: WASD / arrow keys to move, Shift to sprint, Space to fire, E to inspect, R to reload, Esc to pause.
-- Mobile: on-screen movement, USE and FIRE buttons.
+- Desktop: WASD / arrow keys to move, Shift to sprint, Space to fire, E to inspect, R to reload (timed), X to dodge roll, Esc to pause.
+- Mobile: on-screen movement, USE, FIRE and DODGE buttons.
 
 ## Prototype features
 - Responsive browser canvas with a stylized rainy-night city.
@@ -29,5 +29,5 @@ This is an early playable 2D top-down browser prototype, not the planned full 3D
 
 The browser prototype now includes a connected 12-mission campaign progression layer in `campaign.js`, with mission briefings, objective markers, interaction / reach / combat objectives, story choices, debrief transitions, local campaign progress and four finale outcomes. Each mission now has its own district colour treatment and Hindi briefing subtitle. Missions still use the shared 2D map and combat foundation; bespoke 3D levels, cinematic video-call scenes, driving, voice acting, native Android/Windows packaging and full QA remain unfinished. This is a playable campaign framework, not a finished 3D release.
 
-- Tactical cover props with movement collision and blocking of player/enemy projectiles.
+- Tactical cover props with movement collision and blocking of player/enemy projectiles.\n- Dodge roll with a short damage-avoidance window and cooldown.\n- Timed reload animation/feedback; firing is disabled until the reload finishes.\n- Enemy line-of-sight checks respect cover, and enemies avoid walking directly through cover.
 - Enemy patrol movement, close-range pursuit, ranged attacks and visible enemy health bars.
