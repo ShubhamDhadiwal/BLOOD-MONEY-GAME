@@ -49,8 +49,22 @@ const missionCover=[
 [[420,580,120,44],[800,580,120,44],[1180,580,120,44],[1480,880,100,44],[650,930,100,44]],
 [[420,720,130,48],[800,720,130,48],[1180,720,130,48],[1460,900,100,44],[650,350,100,44]]
 ];
-function applyMissionLayout(){if(A.setCover)A.setCover(missionCover[index].map(o=>({x:o[0],y:o[1],w:o[2],h:o[3]})));}
-function enemiesForMission(){const count=[2,3,3,2,2,2,3,2,3,4,3,5][index];const spots=[[900,420],[1260,740],[1390,470],[900,850],[1180,330]];const districtShift=[0,34,-28,52,-46,22,64,-58,40,-34,18,0][index];const maxHp=index===11?5:(index>=8?4:3);const list=[];for(let i=0;i<count;i++){const p=spots[i%spots.length],x=Math.max(90,Math.min(1710,p[0]+districtShift+(i>=spots.length?70:0))),y=Math.max(90,Math.min(1080,p[1]+(index%3-1)*34+(i>=spots.length?45:0)));list.push({x,y,homeX:x,homeY:y,patrol:i*.9,hp:maxHp,maxHp,alive:true})}A.setEnemies(list)}
+const missionPickups=[
+[[520,520,"med",35],[760,760,"ammo",24]],
+[[520,760,"ammo",30],[1390,920,"med",35]],
+[[620,760,"smg",60],[1510,500,"ammo",24]],
+[[520,500,"med",35],[1320,900,"ammo",24]],
+[[520,850,"ammo",30],[1320,500,"med",35]],
+[[520,850,"smg",60],[1320,400,"ammo",24]],
+[[520,900,"med",35],[1320,900,"ammo",30]],
+[[520,500,"med",35],[1320,500,"ammo",30]],
+[[520,900,"smg",60],[1320,400,"med",35]],
+[[520,900,"ammo",30],[1320,400,"med",35]],
+[[520,850,"med",35],[1320,400,"ammo",30]],
+[[520,900,"med",35],[1320,400,"smg",60],[900,900,"ammo",40]]
+];
+function applyMissionLayout(){if(A.setCover)A.setCover(missionCover[index].map(o=>({x:o[0],y:o[1],w:o[2],h:o[3]})));if(A.setPickups)A.setPickups(missionPickups[index].map(p=>({x:p[0],y:p[1],type:p[2],amount:p[3],taken:false})));}
+function enemiesForMission(){const count=[2,3,3,2,2,2,3,2,3,4,3,5][index];const spots=[[900,420],[1260,740],[1390,470],[900,850],[1180,330]];const districtShift=[0,34,-28,52,-46,22,64,-58,40,-34,18,0][index];const maxHp=index===11?5:(index>=8?4:3);const list=[];for(let i=0;i<count;i++){const p=spots[i%spots.length],x=Math.max(90,Math.min(1710,p[0]+districtShift+(i>=spots.length?70:0))),y=Math.max(90,Math.min(1080,p[1]+(index%3-1)*34+(i>=spots.length?45:0)));const boss=index===11&&i===count-1;list.push({x,y,homeX:x,homeY:y,patrol:i*.9,hp:boss?14:maxHp,maxHp:boss?14:maxHp,boss,name:boss?'Viktor Saranov':undefined,alive:true})}A.setEnemies(list)}
 function hud(){const m=current(),s=m.steps[step];A.setMissionHud(m.title,s?s[3]:"Mission complete",m.act+" · "+Math.min(step+1,m.steps.length)+"/"+m.steps.length);A.toast(m.intro+" — "+m.sub)}
 function enter(){if(!window.__BM_NEW_CAMPAIGN)restore();window.__BM_NEW_CAMPAIGN=false;applyMissionLayout();if(!complete)enemiesForMission();hud();if(complete)showEnding();else showBriefing()}
 function startNew(){index=0;step=0;choices={};applyMissionLayout();complete=false;choiceOpen=false;transitionOpen=false;window.__BM_NEW_CAMPAIGN=true;try{localStorage.removeItem(key)}catch(e){}enemiesForMission();persist();hud()}
