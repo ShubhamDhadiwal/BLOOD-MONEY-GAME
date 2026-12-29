@@ -17,7 +17,7 @@ Open `index.html` in a modern browser.
 
 ## Prototype features
 - Responsive browser canvas with a stylized rainy-night city.
-- 12 connected missions with objective progression, combat encounters, story choices and four finale outcomes.\n- Mission-specific district palettes and props (market stalls, tram tracks, freight structures, casino frontage, police HQ and riverside).\n- Hindi mission briefing subtitles alongside English objectives.
+- 12 connected missions with objective progression, combat encounters, story choices and four finale outcomes.\n- Mission briefing cards with English narrative and Hindi subtitles.\n- Enemy projectile attacks with a damage cooldown, giving players a chance to dodge incoming fire.\n- Mission-specific district palettes and props (market stalls, tram tracks, freight structures, casino frontage, police HQ and riverside).\n- Hindi mission briefing subtitles alongside English objectives.
 - Browser auto-save using localStorage at evidence/checkpoint changes; manual save and checkpoint restart are available from the pause menu.
 - New Game / Continue, pause menu, manual save, objective checkpoint saving and checkpoint restart.
 
