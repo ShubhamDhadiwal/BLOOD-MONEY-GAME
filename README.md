@@ -47,3 +47,14 @@ The browser prototype now includes a connected 12-mission campaign progression l
 - Timed reload animation/feedback; firing is disabled until the reload finishes.
 - Enemy line-of-sight checks respect cover, and enemies avoid walking directly through cover.
 - Enemy patrol movement, close-range pursuit, ranged attacks and visible enemy health bars.
+
+## Story canon update — December 2026
+
+The campaign narrative now reflects the latest approved story direction:
+- Anya does not know Mikhail is her uncle. Her mother (Mikhail's sister-in-law and Elena's sister) gave her Mikhail's number as an emergency contact. Mikhail initially answers believing it is an unknown emergency call; the family relationship is discovered during the investigation.
+- Pavel is alive and remains in a coma after the gang-war crash. Mikhail always knew he survived. Elena's final request is that Mikhail leave the mafia and keep his promise for Pavel.
+- The detective-turned-cartel-Don antagonist lost his parents, wife and daughter when a rival gang member lost control of a car while fleeing an Orlov-family pursuit during a mafia gang war. The Orlovs caused the dangerous chase, but the crash was not a planned assassination. The detective later becomes Mexico's most powerful cartel Don and seeks revenge.
+- The final antagonist is currently labelled **THE MASTERMIND** in the boss encounter; a final personal name has not yet been selected. Viktor Saranov is no longer presented as the final boss in the campaign story.
+- Mission dialogue and the investigation beats have been revised to introduce the emergency-contact reveal, Pavel's coma, the fatal car chase and the detective's history.
+
+This update changes campaign narrative text and boss naming, not the underlying game scope. The project remains an early 2D browser prototype. It is not yet a completed 3D game, and a full mission-by-mission browser playthrough, balance pass and release QA are still required.
