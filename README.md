@@ -12,7 +12,8 @@ Open `index.html` in a modern browser.
 4. Save. GitHub will publish a URL after deployment finishes.
 
 ## Controls
-- Desktop: WASD / arrow keys to move, Shift to sprint, Space to fire, E to inspect, R to reload (timed), Q to switch pistol/SMG, X to dodge roll, Esc to pause.
+- Desktop: WASD / arrow keys to move, Shift to sprint, Space to fire, E to interact, R to reload, Q to switch pistol/SMG, X to dodge roll, Esc to pause.
+- Mobile: tap WEAPON to switch pistol/SMG; separate ammo pools are retained when switching.
 - Mobile: on-screen movement, USE, FIRE, DODGE and weapon-switch buttons.
 
 ## Prototype features
@@ -31,11 +32,12 @@ This is an early playable 2D top-down browser prototype, not the planned full 3D
 
 ## Campaign runtime update
 
-The browser prototype now includes a connected 12-mission campaign progression layer in `campaign.js`, with mission briefings, objective markers, interaction / reach / combat objectives, story choices, debrief transitions, local campaign progress and four finale outcomes. Each mission now has its own district colour treatment and Hindi briefing subtitle. Missions still use the shared 2D map and combat foundation; bespoke 3D levels, cinematic video-call scenes, driving, voice acting, native Android/Windows packaging and full QA remain unfinished. This is a playable campaign framework, not a finished 3D release.
+The browser prototype now includes a connected 12-mission campaign progression layer in `campaign.js`, with mission briefings, objective markers, interaction / reach / combat objectives, story choices, debrief transitions, local campaign progress and four finale outcomes. Each mission now has its own district colour treatment and Hindi briefing subtitle. Missions still use the shared 2D map and combat foundation; bespoke mission layouts, cinematic video-call scenes, driving, boss encounters, voice acting, native Android/Windows packaging and full QA remain unfinished. The project has not yet completed a full browser playthrough or release testing. This is a playable campaign framework, not a finished 3D release.
 
 - Tactical cover props with movement collision and blocking of player/enemy projectiles.
 - Dodge roll with a short damage-avoidance window and cooldown.
-- Switchable pistol and SMG, each with separate magazine/reserve ammo, different fire rates and projectile damage; selected weapon and ammo pools are saved.
+- Switchable pistol and SMG, each with separate magazine/reserve ammo, different fire rates, projectile speeds and damage; selected weapon and ammo pools are saved.
+- Mission progression increases enemy durability and varies patrol spawn positions across districts.
 - Timed reload animation/feedback; firing is disabled until the reload finishes.
 - Enemy line-of-sight checks respect cover, and enemies avoid walking directly through cover.
 - Enemy patrol movement, close-range pursuit, ranged attacks and visible enemy health bars.
