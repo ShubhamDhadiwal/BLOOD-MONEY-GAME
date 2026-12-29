@@ -27,7 +27,7 @@ function start(){started=true;if(window.BM_CAMPAIGN)window.BM_CAMPAIGN.enter();p
 function pause(){if(!started)return;paused=true;document.getElementById('pauseMenu').style.display='grid'}
 function resume(){paused=false;document.getElementById('pauseMenu').style.display='none';last=performance.now();requestAnimationFrame(loop)}
 document.getElementById('pauseBtn').onclick=pause;document.getElementById('resume').onclick=resume;document.getElementById('saveNow').onclick=()=>{save();toast('Game saved in this browser');resume()};document.getElementById('restart').onclick=()=>{restartCheckpoint();resume()};
-document.getElementById('new').onclick=()=>{fresh();start()};document.getElementById('continue').onclick=()=>{if(!load())fresh();start()};
+document.getElementById('new').onclick=()=>{fresh();if(window.BM_CAMPAIGN)window.BM_CAMPAIGN.startNew();start()};document.getElementById('continue').onclick=()=>{if(!load())fresh();start()};
 function setKey(k,v){keys[k]=v}
 addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Space'].includes(e.key))e.preventDefault();setKey(e.key.toLowerCase(),true);if(e.key==='Escape'){paused?resume():pause();return}if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='r')reload();if(e.code==='Space')fire()});
 addEventListener('keyup',e=>setKey(e.key.toLowerCase(),false));
@@ -60,4 +60,4 @@ bullets.forEach(b=>{b.x+=b.dx*dt;b.y+=b.dy*dt;b.life-=dt;enemies.forEach(e=>{if(
 enemies.forEach(e=>{if(!e.alive)return;let d=Math.hypot(player.x-e.x,player.y-e.y);if(d<360){let a=Math.atan2(player.y-e.y,player.x-e.x);e.x+=Math.cos(a)*35*dt;e.y+=Math.sin(a)*35*dt;if(d<260&&Math.random()<dt*.55){player.hp=Math.max(0,player.hp-5);if(player.hp===0)restartCheckpoint()}}});
 document.getElementById('health').textContent=player.hp;document.getElementById('healthbar').style.width=player.hp+'%';document.getElementById('ammo').textContent=player.ammo;document.getElementById('progress').textContent='Evidence '+found+'/3';if(found<3)document.getElementById('objtext').textContent='Find the three clues at the scene.';else if(!won)document.getElementById('objtext').textContent='Reach the blue extraction marker and press USE.';draw();requestAnimationFrame(loop)}
 })();
-</script></body></html>
+</script><script src="campaign.js"></script></body></html>
