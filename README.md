@@ -1,68 +1,60 @@
-# BLOOD MONEY — Web Prototype
+# BLOOD MONEY — Playable Web Builds
 
-A browser-first crime-action game project for BLOOD MONEY, with a 12-mission 3D web campaign.
+A browser-first crime-action project. The repository contains two playable builds so you can test the campaign now while the 3D version continues to mature.
 
-## Play locally
-Open `index.html` in a modern browser.
+## Play the game
 
-## Publish as a web game with GitHub Pages
-1. Open repository Settings → Pages.
-2. Under Build and deployment, choose Deploy from a branch.
-3. Select branch `main` and folder `/ (root)`.
-4. Save. GitHub will publish a URL after deployment finishes.
+- **[Play the 3D build](prototype-3d.html)** — third-person 3D prototype with keyboard/mouse and mobile touch controls. This is the experimental 3D campaign.
+- **[Play the story campaign](index.html)** — top-down 2D campaign with all 12 missions, bilingual story dialogue, mission-specific layouts, combat, checkpoints, story decisions and four endings.
 
-## Controls
-- Desktop: WASD / arrow keys to move, Shift to sprint, Space to fire, E to interact, R to reload, Q to switch pistol/SMG, X to dodge roll, Esc to pause.
-- Mobile 3D: portrait/vertical layout is supported; touch controls appear automatically on touch devices and narrow screens.
-- Mobile 3D: left-side movement pad, right-side FIRE / USE / CAR / RELOAD buttons, and drag on the open right-side area to look around.
-- Mobile 3D: CAR enters/exits the drivable vehicle; movement and camera controls remain touch-operated.
+For a published website, enable GitHub Pages in **Settings → Pages → Deploy from a branch → main → /(root)**. Once GitHub Pages finishes deploying, open the Pages URL and choose a build from the menu. You can also test by downloading the repository ZIP and serving the files through a local static web server. The 3D build loads Three.js from a CDN and needs an internet connection.
 
-## Prototype features
-- Responsive browser canvas with a stylized rainy-night city.
-- 12 connected campaign missions in the 3D web build, with objective progression, combat encounters, story choices, persistent campaign progress and four finale outcomes (including a secret ending).
-- Mission briefing cards with English narrative and Hindi subtitles.
-- Enemy projectile attacks with a damage cooldown, giving players a chance to dodge incoming fire.
-- Mission-specific district palettes and props (market stalls, tram tracks, freight structures, casino frontage, police HQ and riverside).
-- Hindi mission briefing subtitles alongside English objectives.
-- Browser auto-save using localStorage at evidence/checkpoint changes; manual save and checkpoint restart are available from the pause menu.
-- New Game / Continue, pause menu, manual save, objective checkpoint saving and checkpoint restart.
+## 3D build controls
 
-## Honest scope
-This is an early playable 2D top-down browser prototype, not the planned full 3D game. Cinematic video calls, driving, full story mission, cloud saves, and native Android/Windows exports remain future work.
+**Desktop**
+- WASD: move
+- Mouse: look around
+- Click: fire
+- E: inspect objectives / extract
+- R: reload
+- Shift: sprint
+- F: enter or exit the car
 
+**Mobile**
+- Portrait and landscape layouts are supported.
+- Left-side pad: move.
+- Drag the right-side open area: look around.
+- FIRE, USE, CAR and RELOAD buttons appear on screen.
 
-## Campaign runtime update
+The 3D campaign has 12 stages, objective markers, hostile encounters, a drivable car, local browser campaign saving, story decisions, four possible endings and a dedicated Mission 12 Mastermind encounter with a boss health bar. Campaign state, collected objectives and player resources are periodically saved in browser localStorage. Use the same browser and device to continue a saved run.
 
-The browser prototype now includes a connected 12-mission campaign progression layer in `campaign.js`, with mission briefings, objective markers, interaction / reach / combat objectives, story choices, debrief transitions, local campaign progress and four finale outcomes. Each mission now has its own district colour treatment and Hindi briefing subtitle. Missions still use the shared 2D map and combat foundation; bespoke mission layouts, cinematic video-call scenes, driving, boss encounters, voice acting, native Android/Windows packaging and full QA remain unfinished. The project has not yet completed a full browser playthrough or release testing. This is a playable campaign framework, not a finished 3D release.
+## 2D story campaign controls
 
-- Tactical cover props with movement collision and blocking of player/enemy projectiles.
-- Dodge roll with a short damage-avoidance window and cooldown.
-- Switchable pistol and SMG, each with separate magazine/reserve ammo, different fire rates, projectile speeds and damage; selected weapon and ammo pools are saved.
-- Mission progression increases enemy durability and varies patrol spawn positions across districts.
-- Each of the 12 campaign missions now loads its own tactical cover arrangement; cover affects movement and blocks incoming/outgoing fire.
-- Mission-specific health, ammunition and SMG pickups can be collected with the USE/interaction control.
-- Mission 12 includes the campaign's final confrontation framework; the final antagonist is currently labelled THE MASTERMIND in the story canon.
-- Final choices now lead to distinct ending narratives. The Ghost ending is secret and requires keeping the ledger copy hidden in Mission 4, telling Daria the identity truth in Mission 6, and preserving the evidence chain in Mission 11.
-- All 12 missions now have bilingual English/Hindi character dialogue sequences before their debriefs.
-- Earlier 2D prototype code still contains legacy Saranov boss references; these are not the approved final-antagonist identity and require a focused cleanup pass.
-- Timed reload animation/feedback; firing is disabled until the reload finishes.
-- Enemy line-of-sight checks respect cover, and enemies avoid walking directly through cover.
-- Enemy patrol movement, close-range pursuit, ranged attacks and visible enemy health bars.
+- WASD / arrow keys: move
+- Space: fire
+- E: interact
+- R: reload
+- Q: switch pistol / SMG
+- X: dodge
+- Esc / Pause: pause menu
 
-## Story canon update — December 2026
+The 2D build contains all 12 missions, English dialogue with Hindi subtitles, mission briefings and debriefs, mission-specific objective/cover/pickup layouts, combat and enemy AI, checkpoint restart, manual save, browser auto-save, three story decisions and four finale outcomes. The secret Ghost ending requires specific earlier choices.
 
-The campaign narrative now reflects the latest approved story direction:
-- Anya does not know Mikhail is her uncle. Her mother (Mikhail's sister-in-law and Elena's sister) gave her Mikhail's number as an emergency contact. Mikhail initially answers believing it is an unknown emergency call; the family relationship is discovered during the investigation.
-- Pavel is alive and remains in a coma after the gang-war crash. Mikhail always knew he survived. Elena's final request is that Mikhail leave the mafia and keep his promise for Pavel.
-- The detective-turned-cartel-Don antagonist lost his parents, wife and daughter when a rival gang member lost control of a car while fleeing an Orlov-family pursuit during a mafia gang war. The Orlovs caused the dangerous chase, but the crash was not a planned assassination. The detective later becomes Mexico's most powerful cartel Don and seeks revenge.
-- The final antagonist is currently labelled **THE MASTERMIND** in the boss encounter; a final personal name has not yet been selected. Viktor Saranov is no longer presented as the final boss in the campaign story.
-- Mission dialogue and the investigation beats have been revised to introduce the emergency-contact reveal, Pavel's coma, the fatal car chase and the detective's history.
+## Story canon
 
-This update changes campaign narrative text and boss naming, not the underlying game scope. The project remains an early 2D browser prototype. It is not yet a completed 3D game, and a full mission-by-mission browser playthrough, balance pass and release QA are still required.
+- Mikhail is a former Orlov-family enforcer who leaves the criminal life after promising Elena to protect their son Pavel. Pavel survives the gang-war crash but remains in a coma; Mikhail knows he is alive.
+- In the present, Mikhail has assumed the identity of his lookalike, the real police officer Alexei Volkov, who died.
+- Anya does not know Mikhail is her uncle. Her mother, his sister-in-law and Elena's sister, gave her his number as an emergency contact. Mikhail answers thinking it is an unknown emergency call and only later discovers the family connection.
+- The antagonist, THE MASTERMIND, was a private detective. His parents, wife and daughter died when a rival gang member lost control of a car while fleeing an Orlov-family pursuit during a gang war. The Orlovs caused the dangerous chase, but the crash was not a planned assassination. The detective later becomes Mexico's most powerful cartel Don and seeks revenge.
 
+## Honest testing status
 
-## New 3D web vertical slice
+JavaScript syntax checks have passed for the current 2D campaign, campaign logic and 3D page. These checks do **not** prove the game has been fully played through in a real browser. The following still need real-device testing and polish:
 
-A first separate 3D browser prototype is available at [prototype-3d.html](prototype-3d.html). The main menu also links to it with **PLAY 3D BUILD**.
+- Complete playthrough on desktop and Android, including all mission transitions and each ending.
+- Mobile performance, touch-control comfort and screen-size edge cases.
+- 3D collisions, vehicle handling, boss balance and camera behaviour.
+- Richer mission-specific 3D environments, cinematics, sound/music and final art polish.
+- Browser compatibility and release QA.
 
-Current 3D web campaign includes 12 mission stages, rotating objective locations, hostile NPC encounters, a dedicated Mission 12 Mastermind boss character with an 18-point health pool, a boss health bar, a boss pursuit/attack pattern and a requirement to defeat the boss before extraction, mission progression, three story decisions, a conditional secret ending, campaign progress saved in browser localStorage, third-person movement and camera, rainy night streets, neon lighting, evidence markers, shooting, health/ammo, reload, extraction, restart, and a drivable street car with vehicle camera and headlight beams. It supports desktop keyboard/mouse and mobile portrait touch controls. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. The 3D JavaScript passed syntax-only checks after removing its CDN import for parsing. Vehicle handling is implemented but still needs real browser playtesting and tuning. Portrait mobile controls and touch camera-look support have been added; actual device testing remains outstanding. Browser playtesting and mobile performance testing are still outstanding.
+This is a playable web test build, not a finished commercial-quality or native Android/Windows release. Progress is stored locally in the browser; it is not a cloud save.
