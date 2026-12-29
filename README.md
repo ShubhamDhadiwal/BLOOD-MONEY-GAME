@@ -1,6 +1,6 @@
 # BLOOD MONEY — Web Prototype
 
-A browser-playable crime-action prototype for BLOOD MONEY.
+A browser-first crime-action game project for BLOOD MONEY, with a 12-mission 3D web campaign.
 
 ## Play locally
 Open `index.html` in a modern browser.
@@ -19,7 +19,7 @@ Open `index.html` in a modern browser.
 
 ## Prototype features
 - Responsive browser canvas with a stylized rainy-night city.
-- 12 connected missions with objective progression, combat encounters, story choices and four finale outcomes.
+- 12 connected campaign missions in the 3D web build, with objective progression, combat encounters, story choices, persistent campaign progress and four finale outcomes (including a secret ending).
 - Mission briefing cards with English narrative and Hindi subtitles.
 - Enemy projectile attacks with a damage cooldown, giving players a chance to dodge incoming fire.
 - Mission-specific district palettes and props (market stalls, tram tracks, freight structures, casino frontage, police HQ and riverside).
@@ -65,4 +65,4 @@ This update changes campaign narrative text and boss naming, not the underlying 
 
 A first separate 3D browser prototype is available at [prototype-3d.html](prototype-3d.html). The main menu also links to it with **PLAY 3D BUILD**.
 
-Current 3D slice includes a third-person character, follow camera, rainy night street, buildings, neon lighting, street lamps, evidence markers, hostile NPCs, raycast shooting, health and ammo HUD, pistol reload, mission extraction, restart after failure, and a drivable street car with third-person vehicle camera and headlight beams. It supports keyboard/mouse/touch controls. It is an early vertical slice—not yet the complete campaign or final art quality. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. The 3D JavaScript passed syntax-only checks after removing its CDN import for parsing. Vehicle handling is implemented but still needs real browser playtesting and tuning. Portrait mobile controls and touch camera-look support have been added; actual device testing remains outstanding. Browser playtesting and mobile performance testing are still outstanding.
+Current 3D web campaign includes 12 mission stages, rotating objective locations, hostile NPC encounters, a stronger final-stage enemy group, mission progression, three story decisions, a conditional secret ending, campaign progress saved in browser localStorage, third-person movement and camera, rainy night streets, neon lighting, evidence markers, shooting, health/ammo, reload, extraction, restart, and a drivable street car with vehicle camera and headlight beams. It supports desktop keyboard/mouse and mobile portrait touch controls. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. The 3D JavaScript passed syntax-only checks after removing its CDN import for parsing. Vehicle handling is implemented but still needs real browser playtesting and tuning. Portrait mobile controls and touch camera-look support have been added; actual device testing remains outstanding. Browser playtesting and mobile performance testing are still outstanding.
