@@ -58,3 +58,10 @@ The campaign narrative now reflects the latest approved story direction:
 - Mission dialogue and the investigation beats have been revised to introduce the emergency-contact reveal, Pavel's coma, the fatal car chase and the detective's history.
 
 This update changes campaign narrative text and boss naming, not the underlying game scope. The project remains an early 2D browser prototype. It is not yet a completed 3D game, and a full mission-by-mission browser playthrough, balance pass and release QA are still required.
+
+
+## New 3D web vertical slice
+
+A first separate 3D browser prototype is available at [prototype-3d.html](prototype-3d.html). The main menu also links to it with **PLAY 3D BUILD**.
+
+Current 3D slice includes a third-person character, follow camera, rainy night street, buildings, neon lighting, street lamps, evidence markers, hostile NPCs, basic shooting, and keyboard/mouse/touch controls. It is an early vertical slice—not yet the complete campaign or final art quality. It uses Three.js from a CDN, so an internet connection is required to load the 3D engine. Browser playtesting and mobile performance testing are still outstanding.
