@@ -17,9 +17,9 @@ Open `index.html` in a modern browser.
 
 ## Prototype features
 - Responsive browser canvas with a stylized rainy-night city.
-- Evidence collection, two hostile NPCs, shooting and health.
+- 12 connected missions with objective progression, combat encounters, story choices and four finale outcomes.\n- Mission-specific district palettes and props (market stalls, tram tracks, freight structures, casino frontage, police HQ and riverside).\n- Hindi mission briefing subtitles alongside English objectives.
 - Browser auto-save using localStorage at evidence/checkpoint changes; manual save and checkpoint restart are available from the pause menu.
-- New Game / Continue, pause menu, manual save, checkpoint restart and checkpoint recovery.
+- New Game / Continue, pause menu, manual save, objective checkpoint saving and checkpoint restart.
 
 ## Honest scope
 This is an early playable 2D top-down browser prototype, not the planned full 3D game. Cinematic video calls, driving, full story mission, cloud saves, and native Android/Windows exports remain future work.
