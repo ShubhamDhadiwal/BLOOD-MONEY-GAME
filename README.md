@@ -28,3 +28,6 @@ This is an early playable 2D top-down browser prototype, not the planned full 3D
 ## Campaign runtime update
 
 The browser prototype now includes a connected 12-mission campaign progression layer in `campaign.js`, with mission briefings, objective markers, interaction / reach / combat objectives, story choices, debrief transitions, local campaign progress and four finale outcomes. Each mission now has its own district colour treatment and Hindi briefing subtitle. Missions still use the shared 2D map and combat foundation; bespoke 3D levels, cinematic video-call scenes, driving, voice acting, native Android/Windows packaging and full QA remain unfinished. This is a playable campaign framework, not a finished 3D release.
+
+- Tactical cover props with movement collision and blocking of player/enemy projectiles.
+- Enemy patrol movement, close-range pursuit, ranged attacks and visible enemy health bars.
