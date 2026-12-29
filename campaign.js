@@ -2,6 +2,20 @@
 "use strict";
 const A=window.BM_API;
 if(!A)return;
+const missionDialogues=[
+[{who:"ANYA",en:"Misha, please answer. Someone is outside.",hi:"मीशा, फोन उठाओ। बाहर कोई है।"},{who:"MIKHAIL",en:"Anya? Lock the door. I am coming.",hi:"अन्या? दरवाज़ा बंद करो। मैं आ रहा हूँ।"},{who:"ANYA",en:"I can hear them. I am scared.",hi:"मुझे उनकी आवाज़ सुनाई दे रही है। मुझे डर लग रहा है।"}],
+[{who:"DARIA",en:"The witness saw your face and froze.",hi:"गवाह ने तुम्हारा चेहरा देखा और घबरा गया।"},{who:"MIKHAIL",en:"He knew Alexei. He did not know me.",hi:"वह एलेक्सी को जानता था। मुझे नहीं।"}],
+[{who:"DARIA",en:"This ledger was never meant to leave the depot.",hi:"यह हिसाब कभी इस डिपो से बाहर नहीं आना था।"},{who:"MIKHAIL",en:"Then someone wanted it buried with the bodies.",hi:"तो कोई इसे लाशों के साथ दफन करना चाहता था।"}],
+[{who:"SERGEI",en:"You come asking about a child and expect trust?",hi:"तुम एक बच्ची के बारे में पूछते हो और भरोसे की उम्मीद करते हो?"},{who:"MIKHAIL",en:"I expect the truth. Nothing else.",hi:"मुझे सच चाहिए। और कुछ नहीं।"}],
+[{who:"DARIA",en:"The file says Volkov died before this investigation began.",hi:"फाइल कहती है कि इस जांच से पहले वोल्कोव मर चुका था।"},{who:"MIKHAIL",en:"Then why is his name on every door I open?",hi:"तो मैं जिस दरवाज़े को खोलता हूँ, उस पर उसका नाम क्यों है?"}],
+[{who:"IRINA BELOVA",en:"Alexei was real. You were never his brother.",hi:"एलेक्सी असली था। तुम उसके भाई कभी नहीं थे।"},{who:"MIKHAIL",en:"I know. I borrowed a dead man's name to find a killer.",hi:"मुझे पता है। मैंने कातिल तक पहुँचने के लिए एक मरे हुए आदमी का नाम लिया।"}],
+[{who:"ELENA",en:"Pavel needs a father, not another man at war.",hi:"पावेल को पिता चाहिए, एक और लड़ाका नहीं।"},{who:"MIKHAIL",en:"I will leave it behind. I promise.",hi:"मैं यह सब छोड़ दूँगा। वादा करता हूँ।"}],
+[{who:"MIKHAIL",en:"Elena... Pavel... I am too late.",hi:"एलेना... पावेल... मैं बहुत देर से पहुँचा।"},{who:"MIKHAIL",en:"I gave you my word. I will keep it.",hi:"मैंने तुमसे वादा किया था। उसे निभाऊँगा।"}],
+[{who:"DARIA",en:"The same contractor appears in both files.",hi:"दोनों फाइलों में एक ही ठेकेदार का नाम है।"},{who:"MIKHAIL",en:"Anya and my family. One hand behind both.",hi:"अन्या और मेरा परिवार। दोनों के पीछे एक ही हाथ।"}],
+[{who:"NIKOLAI",en:"Saranov paid for the war. He paid for the silence too.",hi:"सरानोव ने उस गैंग वॉर के पैसे दिए थे। चुप्पी के भी।"},{who:"MIKHAIL",en:"Then the ledger is more dangerous than a gun.",hi:"तो यह हिसाब किसी बंदूक से ज़्यादा खतरनाक है।"}],
+[{who:"DARIA",en:"If we lose the original, the city will call it a rumour.",hi:"अगर असली सबूत खो गया, शहर इसे अफवाह कहेगा।"},{who:"MIKHAIL",en:"Then we do not lose it.",hi:"तो हम इसे खोने नहीं देंगे।"}],
+[{who:"VIKTOR SARANOV",en:"You came wearing another man's name.",hi:"तुम किसी और का नाम पहनकर यहाँ आए हो।"},{who:"MIKHAIL",en:"I came to end what you started.",hi:"मैं उसे खत्म करने आया हूँ जो तुमने शुरू किया था।"},{who:"VIKTOR SARANOV",en:"Truth is just another thing people sell.",hi:"सच भी एक चीज़ है जिसे लोग बेच देते हैं।"}]
+];
 const missions=[
 {title:"01 · THE LAST CALL",act:"PROLOGUE",intro:"Anya's video call breaks through the rain. She is frightened. Then the call ends.",sub:"अन्या की वीडियो कॉल आती है। वह डरी हुई है—फिर कॉल कट जाती है।",steps:[["reach",470,400,"Reach the apartment block"],["interact",720,790,"Inspect the damaged phone"],["clear",1080,500,"Survive the ambush and secure the vehicle record"]],outro:"The vehicle record points to a police evidence contractor."},
 {title:"02 · COLD DISTRICT",act:"ACT I · A FAMILIAR NAME",intro:"Daria needs witnesses. Someone in the market recognises the way you move.",sub:"बाज़ार का गवाह तुम्हारी चाल पहचान लेता है।",steps:[["reach",470,400,"Reach the market witness"],["interact",720,790,"Collect the witness statement"],["reach",1510,300,"Lose the tail and reach the safe street"]],outro:"A witness remembers a name that Alexei Volkov should not know."},
@@ -83,8 +97,22 @@ function showBriefing(){
 function pos(s){return Math.hypot(A.player.x-s[1],A.player.y-s[2])}
 function interact(){if(complete){showEnding();return}if(choiceOpen||transitionOpen)return;const s=current().steps[step];if(!s)return;if(pos(s)>105){A.toast("Move closer to the highlighted objective.");return}if(s[0]==="clear"&&A.enemies.some(e=>e.alive)){A.toast("Threats remain. Clear the area first.");return}if(s[0]==="choice"){choiceOpen=true;showChoice();return}advance()}
 function advance(){if(A.setCheckpoint)A.setCheckpoint();step++;if(step>=current().steps.length){finishMission();return}persist();hud()}
-function finishMission(){const m=current();persist();transitionOpen=true;const next=document.createElement("div");next.id="bmNext";next.style.cssText="position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#02060bdc;padding:20px";next.innerHTML='<div style="max-width:440px;background:#0c1523;border:1px solid #61738b;border-radius:14px;padding:24px;color:#e8edf5"><div style="color:#9aabc0;font-size:12px">MISSION DEBRIEF</div><h2>'+m.title+'</h2><p>'+m.outro+'</p><button id="bmNextBtn">NEXT MISSION</button></div>';document.body.append(next);document.getElementById("bmNextBtn").onclick=()=>{next.remove();transitionOpen=false;if(index===11){complete=true;persist();showEnding();return}index++;step=0;applyMissionLayout();A.player.x=260;A.player.y=600;A.player.hp=100;A.player.ammo=12;enemiesForMission();persist();hud();showBriefing()}}
 
+function playMissionDialogue(lines,onDone){
+ let n=0;document.getElementById("bmDialogue")?.remove();transitionOpen=true;
+ const el=document.createElement("div");el.id="bmDialogue";
+ el.style.cssText="position:fixed;inset:0;z-index:13;display:grid;align-items:end;justify-items:center;background:linear-gradient(#02060d33,#02060de8);padding:22px";
+ el.innerHTML='<div style="max-width:620px;width:100%;background:#0b1421ee;border:1px solid #61738b;border-radius:14px;padding:22px;color:#e8edf5;box-shadow:0 18px 60px #0009"><div id="bmSpeaker" style="font-size:11px;letter-spacing:3px;color:#e0b76d;margin-bottom:10px"></div><p id="bmLine" style="font-size:19px;line-height:1.5;margin:0 0 12px"></p><p id="bmHindi" style="font-size:15px;color:#9db8d0;line-height:1.5;margin:0 0 18px"></p><div style="display:flex;justify-content:space-between;align-items:center"><span id="bmLineCount" style="font-size:11px;color:#8295aa"></span><button id="bmDialogueNext">CONTINUE</button></div></div>';
+ document.body.append(el);
+ function paint(){const d=lines[n];el.querySelector("#bmSpeaker").textContent=d.who;el.querySelector("#bmLine").textContent=d.en;el.querySelector("#bmHindi").textContent=d.hi;el.querySelector("#bmLineCount").textContent=(n+1)+" / "+lines.length;el.querySelector("#bmDialogueNext").textContent=n===lines.length-1?"CONTINUE":"NEXT";}
+ el.querySelector("#bmDialogueNext").onclick=()=>{n++;if(n>=lines.length){el.remove();onDone();return}paint()};paint();
+}
+function showMissionDebrief(){
+ const m=current();const next=document.createElement("div");next.id="bmNext";next.style.cssText="position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#02060bdc;padding:20px";
+ next.innerHTML='<div style="max-width:440px;background:#0c1523;border:1px solid #61738b;border-radius:14px;padding:24px;color:#e8edf5"><div style="color:#9aabc0;font-size:12px">MISSION DEBRIEF</div><h2>'+m.title+'</h2><p>'+m.outro+'</p><button id="bmNextBtn">NEXT MISSION</button></div>';
+ document.body.append(next);document.getElementById("bmNextBtn").onclick=()=>{next.remove();transitionOpen=false;if(index===11){complete=true;persist();showEnding();return}index++;step=0;applyMissionLayout();A.player.x=260;A.player.y=600;A.player.hp=100;A.player.ammo=12;enemiesForMission();persist();hud();showBriefing()};
+}
+function finishMission(){const lines=missionDialogues[index]||[];persist();if(lines.length)playMissionDialogue(lines,showMissionDebrief);else showMissionDebrief()}
 function ghostUnlocked(){return choices[3]===1&&choices[5]===0&&choices[10]===0;}
 function showChoice(){
  const m=current(),overlay=document.createElement("div");overlay.id="bmChoice";
