@@ -15,14 +15,14 @@ const missions=[
 {title:"12 · BLOOD MONEY",act:"ACT V · BLOOD MONEY",intro:"Saranov waits at the riverside compound. The truth ends here.",steps:[["reach",470,400,"Enter the riverside compound"],["clear",1080,500,"Disable Saranov's security detail"],["choice",1510,300,"Choose the final outcome"]],outro:"The conspiracy is exposed—or revenge takes its price."}
 ];
 let index=0,step=0,choices={},complete=false,choiceOpen=false,skipRestore=false;
-const key="bm_campaign_v1";
+const subtitles=["अन्या की वीडियो कॉल आती है। वह डरी हुई है—फिर कॉल कट जाती है।","बाज़ार का गवाह तुम्हारी चाल पहचान लेता है।","पुराने ट्राम डिपो में ऑरलोव परिवार का ठिकाना छिपा है।","सर्गेई मिलने को तैयार है, लेकिन परिवार भरोसा नहीं करता।","पुलिस रिकॉर्ड में एलेक्सी वोल्कोव की बंद फाइल है।","बेलोवा पाँच साल पुराना सच बताती है।","पाँच साल पहले मिखाइल ऑरलोव परिवार का आदमी था।","गैंग वॉर एक साज़िश थी। मिखाइल देर से घर पहुँचा।","दोनों हत्याओं में एक ही ठेकेदार का नाम मिलता है।","मूल हिसाब सरानोव के कैसीनो में छिपा है।","अब उन लोगों को बचाना है जो सच बता सकते हैं।","नदी किनारे के ठिकाने पर सरानोव इंतज़ार कर रहा है।"];\nconst key="bm_campaign_v1";
 function persist(){try{localStorage.setItem(key,JSON.stringify({index,step,choices,complete}))}catch(e){}A.save()}
 function restore(){try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s){index=Math.min(11,s.index||0);step=s.step||0;choices=s.choices||{};complete=!!s.complete}}catch(e){}}
 function current(){return missions[index]}
 function enemiesForMission(){const n=[2,2,3,2,2,2,3,2,3,4,3,5][index];const list=[];for(let i=0;i<n;i++)list.push({x:870+(i%3)*155,y:390+Math.floor(i/3)*210,hp:index===11?4:3,alive:true});A.setEnemies(list)}
 function enter(){if(!skipRestore)restore();skipRestore=false;if(!complete)enemiesForMission();hud();if(complete)showEnding()}
 function startNew(){index=0;step=0;choices={};complete=false;choiceOpen=false;skipRestore=true;try{localStorage.removeItem(key)}catch(e){}persist();enemiesForMission();hud()}
-function hud(){const m=current(),s=m.steps[step];A.setMissionHud(m.title,s?s[3]:"Mission complete",m.act+" · "+(step+1)+"/"+m.steps.length);A.toast(m.intro)}
+function hud(){const m=current(),s=m.steps[step];A.setMissionHud(m.title,s?s[3]:"Mission complete",m.act+" · "+(step+1)+"/"+m.steps.length);A.toast(m.intro+'\\n'+subtitles[index])
 function pos(s){return Math.hypot(A.player.x-s[1],A.player.y-s[2])}
 function interact(){if(complete){showEnding();return}if(choiceOpen)return;const s=current().steps[step];if(!s)return;if(pos(s)>95){A.toast("Move closer to the highlighted objective.");return}
 if(s[0]==="clear"){if(A.enemies.some(e=>e.alive)){A.toast("Threats remain. Clear the area first.");return}}
