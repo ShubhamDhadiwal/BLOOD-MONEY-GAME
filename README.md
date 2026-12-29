@@ -23,3 +23,8 @@ Open `index.html` in a modern browser.
 
 ## Honest scope
 This is an early playable 2D top-down browser prototype, not the planned full 3D game. Cinematic video calls, driving, full story mission, cloud saves, and native Android/Windows exports remain future work.
+
+
+## Campaign runtime update
+
+The browser prototype now includes a connected 12-mission campaign progression layer in `campaign.js`, with mission briefings, objective markers, interaction / reach / combat objectives, story choices, debrief transitions, local campaign progress and four finale outcomes. The missions currently share the prototype's existing 2D map and combat systems; bespoke district environments, cinematic sequences, voice acting and the planned 3D presentation are still future implementation work. This is a playable campaign framework, not a finished 3D release.
