@@ -19,7 +19,7 @@ const key="bm_campaign_v1";
 function persist(){try{localStorage.setItem(key,JSON.stringify({index,step,choices,complete}))}catch(e){}A.save()}
 function restore(){try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s){index=Math.min(11,s.index||0);step=s.step||0;choices=s.choices||{};complete=!!s.complete}}catch(e){}}
 function current(){return missions[index]}
-function enemiesForMission(){const n=[0,2,3,2,2,2,3,2,3,4,3,5][index];const list=[];for(let i=0;i<n;i++)list.push({x:870+(i%3)*155,y:390+Math.floor(i/3)*210,hp:index===11?4:3,alive:true});A.setEnemies(list)}
+function enemiesForMission(){const n=[2,2,3,2,2,2,3,2,3,4,3,5][index];const list=[];for(let i=0;i<n;i++)list.push({x:870+(i%3)*155,y:390+Math.floor(i/3)*210,hp:index===11?4:3,alive:true});A.setEnemies(list)}
 function enter(){restore();if(!complete)enemiesForMission();hud();if(complete)showEnding()}
 function startNew(){index=0;step=0;choices={};complete=false;choiceOpen=false;persist();enemiesForMission();hud()}
 function hud(){const m=current(),s=m.steps[step];A.setMissionHud(m.title,s?s[3]:"Mission complete",m.act+" · "+(step+1)+"/"+m.steps.length);A.toast(m.intro)}
