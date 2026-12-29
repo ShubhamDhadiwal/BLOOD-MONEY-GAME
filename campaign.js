@@ -14,14 +14,14 @@ const missions=[
 {title:"11 · NO MORE GHOSTS",act:"ACT IV · BLOOD IS NOT PROOF",intro:"The evidence is real. Now you must protect the people who can verify it.",steps:[["reach",470,400,"Reach police headquarters"],["choice",1080,500,"Choose evidence preservation or immediate ally protection"],["reach",1510,300,"Secure the original case file"]],outro:"The evidence chain is ready for the final confrontation."},
 {title:"12 · BLOOD MONEY",act:"ACT V · BLOOD MONEY",intro:"Saranov waits at the riverside compound. The truth ends here.",steps:[["reach",470,400,"Enter the riverside compound"],["clear",1080,500,"Disable Saranov's security detail"],["choice",1510,300,"Choose the final outcome"]],outro:"The conspiracy is exposed—or revenge takes its price."}
 ];
-let index=0,step=0,choices={},complete=false,choiceOpen=false;
+let index=0,step=0,choices={},complete=false,choiceOpen=false,skipRestore=false;
 const key="bm_campaign_v1";
 function persist(){try{localStorage.setItem(key,JSON.stringify({index,step,choices,complete}))}catch(e){}A.save()}
 function restore(){try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s){index=Math.min(11,s.index||0);step=s.step||0;choices=s.choices||{};complete=!!s.complete}}catch(e){}}
 function current(){return missions[index]}
 function enemiesForMission(){const n=[2,2,3,2,2,2,3,2,3,4,3,5][index];const list=[];for(let i=0;i<n;i++)list.push({x:870+(i%3)*155,y:390+Math.floor(i/3)*210,hp:index===11?4:3,alive:true});A.setEnemies(list)}
-function enter(){restore();if(!complete)enemiesForMission();hud();if(complete)showEnding()}
-function startNew(){index=0;step=0;choices={};complete=false;choiceOpen=false;persist();enemiesForMission();hud()}
+function enter(){if(!skipRestore)restore();skipRestore=false;if(!complete)enemiesForMission();hud();if(complete)showEnding()}
+function startNew(){index=0;step=0;choices={};complete=false;choiceOpen=false;skipRestore=true;try{localStorage.removeItem(key)}catch(e){}persist();enemiesForMission();hud()}
 function hud(){const m=current(),s=m.steps[step];A.setMissionHud(m.title,s?s[3]:"Mission complete",m.act+" · "+(step+1)+"/"+m.steps.length);A.toast(m.intro)}
 function pos(s){return Math.hypot(A.player.x-s[1],A.player.y-s[2])}
 function interact(){if(complete){showEnding();return}if(choiceOpen)return;const s=current().steps[step];if(!s)return;if(pos(s)>95){A.toast("Move closer to the highlighted objective.");return}
@@ -33,5 +33,18 @@ function finishMission(){const m=current();A.toast(m.outro);if(index===11){compl
 function showChoice(){const m=current();const overlay=document.createElement("div");overlay.id="bmChoice";overlay.style.cssText="position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#02060ddd;padding:20px";let opts=index===11?["Expose Saranov — The Law","Protect the family — The Family","Take revenge — Blood Money","Preserve every proof — The Ghost"]:index===3?["Trust Sergei with the copy","Keep the copy hidden"]:index===5?["Tell Daria the identity truth","Keep the secret for now"]:["Preserve the evidence chain","Protect the ally first"];overlay.innerHTML='<div style="max-width:440px;width:100%;background:#0c1523;border:1px solid #61738b;border-radius:14px;padding:24px;color:#e8edf5"><div style="color:#9aabc0;font-size:12px">STORY DECISION</div><h2>'+m.steps[step][3]+'</h2>'+opts.map((o,i)=>'<button data-choice="'+i+'" style="display:block;width:100%;margin:8px 0;text-align:left">'+o+'</button>').join("")+'</div>';document.body.append(overlay);overlay.querySelectorAll("button").forEach(b=>b.onclick=()=>{choices[index]=Number(b.dataset.choice);overlay.remove();choiceOpen=false;if(index===11){complete=true;persist();showEnding()}else advance()})}
 function showEnding(){document.getElementById("bmEnding")?.remove();const names=["The Law","The Family","Blood Money","The Ghost"];const selected=choices[11]??0;const el=document.createElement("div");el.id="bmEnding";el.style.cssText="position:fixed;inset:0;z-index:11;display:grid;place-items:center;background:#02060df2;padding:20px";el.innerHTML='<div style="max-width:480px;background:#0c1523;border:1px solid #61738b;border-radius:14px;padding:26px;color:#e8edf5"><div style="color:#9aabc0;font-size:12px">BLOOD MONEY · CAMPAIGN END</div><h1 style="font-size:34px;margin:12px 0">'+names[selected]+'</h1><p>The Novigrad conspiracy reaches its end. Mikhail must still face the truth about the identity he borrowed.</p><button id="bmCredits">VIEW CREDITS</button><button id="bmReplay" style="background:#26364a;margin-left:8px">REPLAY CAMPAIGN</button></div>';document.body.append(el);document.getElementById("bmCredits").onclick=()=>{el.querySelector("p").textContent="A story about identity, family, truth and the cost of revenge. BLOOD MONEY — End of campaign.";};document.getElementById("bmReplay").onclick=()=>{el.remove();startNew()}}
 function render(ctx,cx,cy){if(complete)return;const s=current().steps[step];if(!s)return;const x=s[1]-cx,y=s[2]-cy;ctx.save();ctx.strokeStyle=s[0]==="choice"?"#d58cff":"#58d7f4";ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,25+Math.sin(performance.now()/220)*4,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#eaf8ff";ctx.font="bold 12px Arial";ctx.fillText(s[3],x-ctx.measureText(s[3]).width/2,y-36);ctx.restore()}
-window.BM_CAMPAIGN={enter,startNew,interact,render};
+function scene(){const palettes=[
+{road:"#18232d",building:"#111923",accent:"#b13d51"},
+{road:"#20232b",building:"#171820",accent:"#c18a42"},
+{road:"#1b2730",building:"#101b25",accent:"#4b9da9"},
+{road:"#242126",building:"#17131a",accent:"#b65b4b"},
+{road:"#1a2631",building:"#111a25",accent:"#6388b5"},
+{road:"#20212a",building:"#151720",accent:"#8b79bd"},
+{road:"#292522",building:"#1b1714",accent:"#c18b55"},
+{road:"#20242a",building:"#15191f",accent:"#a7a0a0"},
+{road:"#25262a",building:"#17191d",accent:"#c26d48"},
+{road:"#241e29",building:"#191321",accent:"#d18c4c"},
+{road:"#1c2830",building:"#111a22",accent:"#5c9aaf"},
+{road:"#17212d",building:"#0d1520",accent:"#b64c56"}];return palettes[index]}
+window.BM_CAMPAIGN={enter,startNew,interact,render,scene};
 })();
