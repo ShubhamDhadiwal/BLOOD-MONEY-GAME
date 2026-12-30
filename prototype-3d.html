@@ -95,7 +95,6 @@ soldierLoader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>
  };
  actorClips.player=makeActor(player,'player');
  for(const enemy of enemies){enemy.actor=makeActor(enemy.mesh,enemy.isBoss?'boss':'enemy');actorClips.enemies.push(enemy.actor)}
- const boss=enemies.find(e=>e.isBoss);if(boss)boss.actor=makeActor(boss.mesh,'boss');
  window.__bloodMoneyActorsReady=true;
 },undefined,err=>{console.warn('Optional character model could not load; keeping fallback models.',err)});
 function setActorMotion(actor,moving,running=false){
