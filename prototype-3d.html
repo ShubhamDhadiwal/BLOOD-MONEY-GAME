@@ -16,11 +16,11 @@
 <div id="start"><div class="card"><div class="muted">A THIRD-PERSON CRIME ACTION STORY</div><h1>BLOOD<br>MONEY</h1><p>12-MISSION 3D STORY CAMPAIGN</p><p class="muted">Twelve connected missions. Investigate the family tragedy, survive cartel attacks and decide how Mikhail's story ends.</p><button id="play">ENTER DISTRICT</button><p class="muted">Web 3D foundation · Keyboard, mouse and touch controls · Browser-based</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x07111e);scene.fog=new THREE.FogExp2(0x07111e,.012);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x101b2b);scene.fog=new THREE.FogExp2(0x101b2b,.0085);
 const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x8ba9d2,0x11151c,1.15));
-const moon=new THREE.DirectionalLight(0x9bbdff,2.2);moon.position.set(-25,45,18);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);scene.add(moon);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.38;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xa8c5e8,0x26313d,1.65));
+const moon=new THREE.DirectionalLight(0xb2ccff,2.8);moon.position.set(-25,45,18);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);scene.add(moon);
 const groundMat=new THREE.MeshStandardMaterial({color:0x252d36,roughness:.34,metalness:.18});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 const road=new THREE.Mesh(new THREE.PlaneGeometry(22,210),new THREE.MeshStandardMaterial({color:0x111820,roughness:.23,metalness:.25}));road.rotation.x=-Math.PI/2;road.position.y=.012;road.receiveShadow=true;scene.add(road);
@@ -32,11 +32,48 @@ for(let side of [-1,1])for(let i=0;i<11;i++){let x=side*(18+Math.random()*15),z=
 const neonMat=new THREE.MeshStandardMaterial({color:0xf04e6b,emissive:0xd51d48,emissiveIntensity:2.7});
 const sign=new THREE.Mesh(new THREE.BoxGeometry(.22,2.1,7),neonMat);sign.position.set(-13,7,-20);scene.add(sign);
 for(let i=0;i<9;i++){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,7,8),new THREE.MeshStandardMaterial({color:0x303b46,metalness:.8,roughness:.3}));pole.position.set(i%2?13:-13,3.5,-85+i*20);scene.add(pole);const lamp=new THREE.PointLight(0x75bfff,24,24,2);lamp.position.set(pole.position.x,6.8,pole.position.z);scene.add(lamp);const glow=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),new THREE.MeshBasicMaterial({color:0x9bdcff}));glow.position.copy(lamp.position);scene.add(glow)}
-// Player character: capsule body, head, jacket and a visible weapon.
-const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.9,5,10),new THREE.MeshStandardMaterial({color:0x202b39,roughness:.82}));body.position.y=1.05;body.castShadow=true;player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.31,14,12),new THREE.MeshStandardMaterial({color:0xb58d73,roughness:.9}));head.position.y=1.95;head.castShadow=true;player.add(head);
-const coat=new THREE.Mesh(new THREE.BoxGeometry(.94,.52,.58),new THREE.MeshStandardMaterial({color:0x101a27,roughness:.95}));coat.position.set(0,1.2,0);player.add(coat);
-const gun=new THREE.Mesh(new THREE.BoxGeometry(.13,.13,.8),new THREE.MeshStandardMaterial({color:0x777f88,metalness:.85,roughness:.25}));gun.position.set(.48,1.42,-.5);player.add(gun);player.position.set(0,0,78);scene.add(player);
+// Street-level dressing: sidewalks, curbs, facade ribs, shopfronts and warm window accents.
+const curbMat=new THREE.MeshStandardMaterial({color:0x59616a,roughness:.82});
+const sidewalkMat=new THREE.MeshStandardMaterial({color:0x303b45,roughness:.92});
+for(const side of [-1,1]){
+ const walk=new THREE.Mesh(new THREE.BoxGeometry(5,.22,205),sidewalkMat);walk.position.set(side*13.4,.11,-2);walk.receiveShadow=true;scene.add(walk);
+ const curb=new THREE.Mesh(new THREE.BoxGeometry(.34,.34,205),curbMat);curb.position.set(side*10.95,.17,-2);curb.castShadow=true;scene.add(curb);
+ for(let z=-88;z<92;z+=18){
+  const drain=new THREE.Mesh(new THREE.BoxGeometry(.72,.035,1.5),new THREE.MeshStandardMaterial({color:0x121820,metalness:.35,roughness:.7}));
+  drain.position.set(side*10.55,.035,z);scene.add(drain);
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(1.1+Math.random()*1.5,18),new THREE.MeshBasicMaterial({color:0x35617a,transparent:true,opacity:.12,depthWrite:false}));
+  pool.rotation.x=-Math.PI/2;pool.scale.y=.45;pool.position.set(side*(5+Math.random()*3),.04,z+5);scene.add(pool);
+ }
+}
+const facadeTrim=new THREE.MeshStandardMaterial({color:0x53616e,metalness:.45,roughness:.48});
+const warmWindow=new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffa34a,emissiveIntensity:1.15});
+for(let side of [-1,1])for(let i=0;i<11;i++){
+ const x=side*(18+Math.random()*15),z=-92+i*18,h=10+Math.random()*19,w=9+Math.random()*7,d=10+Math.random()*7;
+ const pilaster=new THREE.Mesh(new THREE.BoxGeometry(.22,h,.24),facadeTrim);
+ for(const edge of [-1,1]){pilaster.position.set(x+edge*(w/2-.35),h/2,z-d/2-.16);scene.add(pilaster)}
+ const canopy=new THREE.Mesh(new THREE.BoxGeometry(w+.35,.28,1.15),new THREE.MeshStandardMaterial({color:i%2?0x263e50:0x4b3038,metalness:.3,roughness:.5}));
+ canopy.position.set(x,3.15,z-d/2-.62);scene.add(canopy);
+ const signGlow=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.62,.12),new THREE.MeshStandardMaterial({color:0x2d5365,emissive:i%2?0x1b9ec1:0xc42d54,emissiveIntensity:1.25}));
+ signGlow.position.set(x,4.05,z-d/2-.7);scene.add(signGlow);
+}
+
+// Mikhail: layered coat, articulated limbs, boots, hair and a readable weapon silhouette.
+const player=new THREE.Group();
+const coatMat=new THREE.MeshStandardMaterial({color:0x182433,roughness:.88});
+const darkMat=new THREE.MeshStandardMaterial({color:0x0b1119,roughness:.9});
+const skinMat=new THREE.MeshStandardMaterial({color:0xb58d73,roughness:.88});
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.86,7,12),coatMat);body.position.y=1.12;body.castShadow=true;player.add(body);
+const chest=new THREE.Mesh(new THREE.BoxGeometry(.72,.58,.48),new THREE.MeshStandardMaterial({color:0x263747,roughness:.85}));chest.position.set(0,1.35,-.03);player.add(chest);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),skinMat);head.position.y=2.02;head.castShadow=true;player.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.3,16,10,0,Math.PI*2,0,Math.PI*.52),darkMat);hair.position.set(0,2.1,0);player.add(hair);
+for(const x of [-.23,.23]){
+ const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.58,4,8),darkMat);leg.position.set(x,.48,0);player.add(leg);
+ const boot=new THREE.Mesh(new THREE.BoxGeometry(.28,.16,.42),darkMat);boot.position.set(x,.12,-.08);player.add(boot);
+ const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.58,4,8),coatMat);arm.position.set(x*.0+(x<0?-.53:.53),1.25,-.05);arm.rotation.z=x<0?-.22:.22;player.add(arm);
+}
+const strap=new THREE.Mesh(new THREE.BoxGeometry(.09,1.15,.1),new THREE.MeshStandardMaterial({color:0x8b7654,roughness:.8}));strap.position.set(-.25,1.32,-.28);strap.rotation.z=-.25;player.add(strap);
+const gun=new THREE.Mesh(new THREE.BoxGeometry(.13,.13,.8),new THREE.MeshStandardMaterial({color:0x8995a0,metalness:.85,roughness:.25}));gun.position.set(.48,1.42,-.5);player.add(gun);
+player.scale.setScalar(1.12);player.position.set(0,0,78);scene.add(player);
 // Drivable street car: sculpted body, curved canopy, four rubber wheels, chrome trim and emissive lamps.
 const vehicle=new THREE.Group();
 const carPaint=new THREE.MeshPhysicalMaterial({color:0x183d56,metalness:.82,roughness:.24,clearcoat:1,clearcoatRoughness:.16});
@@ -102,7 +139,7 @@ lookZone.addEventListener('pointermove',e=>{if(e.pointerId!==lookPointer)return;
 function stopLook(e){if(e.pointerId===lookPointer)lookPointer=null}
 lookZone.addEventListener('pointerup',stopLook);lookZone.addEventListener('pointercancel',stopLook);
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);if(started){autoSaveClock+=dt;if(autoSaveClock>=5){autoSaveClock=0;saveCampaign();}const [f,s]=moveInput(),speed=(keys.ShiftLeft||keys.ShiftRight)?10:6.2;damageCooldown=Math.max(0,damageCooldown-dt);if(reloadTimer>0){reloadTimer=Math.max(0,reloadTimer-dt);if(reloadTimer===0){const n=Math.min(12-ammo,reserve);ammo+=n;reserve-=n;updateHud();notify('Reload complete')}}if(driving){if(f!==0)carSpeed=THREE.MathUtils.clamp(carSpeed+f*13*dt,-9,22);else carSpeed*=Math.pow(.12,dt);yaw-=s*THREE.MathUtils.clamp(Math.abs(carSpeed)/12,0,1)*1.55*dt;vehicle.rotation.y=yaw;vehicle.position.x=THREE.MathUtils.clamp(vehicle.position.x-Math.sin(yaw)*carSpeed*dt,-10,10);vehicle.position.z=THREE.MathUtils.clamp(vehicle.position.z-Math.cos(yaw)*carSpeed*dt,-98,90);player.position.copy(vehicle.position)}else{const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));player.position.addScaledVector(forward,f*speed*dt);player.position.addScaledVector(right,s*speed*dt);player.position.x=THREE.MathUtils.clamp(player.position.x,-10,10);player.position.z=THREE.MathUtils.clamp(player.position.z,-98,90);player.rotation.y=yaw}
-const focus=driving?vehicle.position:player.position;const target=new THREE.Vector3(focus.x,focus.y+(driving?2.6:2.1),focus.z);const offset=driving?new THREE.Vector3(Math.sin(yaw)*8,5.2,Math.cos(yaw)*8+7):new THREE.Vector3(Math.sin(yaw)*5,3.1,Math.cos(yaw)*5+4);camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(yaw)*2,pitch*4,-Math.cos(yaw)*3)));
+const focus=driving?vehicle.position:player.position;const target=new THREE.Vector3(focus.x,focus.y+(driving?2.6:2.1),focus.z);const offset=driving?new THREE.Vector3(Math.sin(yaw)*8,5.2,Math.cos(yaw)*8+7):new THREE.Vector3(Math.sin(yaw)*4.2,2.85,Math.cos(yaw)*4.2+3.5);camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(yaw)*2,pitch*4,-Math.cos(yaw)*3)));
 for(let i=0;i<rainN;i++){rainPos[i*3+1]-=22*dt;if(rainPos[i*3+1]<0){rainPos[i*3+1]=35;rainPos[i*3]=player.position.x+(Math.random()-.5)*100;rainPos[i*3+2]=player.position.z+(Math.random()-.5)*110}}rainGeo.attributes.position.needsUpdate=true;rain.position.set(player.position.x,0,player.position.z);
 for(const e of enemies)if(e.alive){e.fire-=dt;const d=e.mesh.position.distanceTo(player.position);if(e.isBoss&&d<30&&d>7){const v=new THREE.Vector3(player.position.x-e.mesh.position.x,0,player.position.z-e.mesh.position.z).normalize();e.mesh.position.addScaledVector(v,dt*1.05)}if(d<(e.isBoss?30:24)){e.mesh.lookAt(player.position.x,0,player.position.z);if(e.fire<=0){e.fire=e.isBoss?1.65:2.4;if(damageCooldown<=0){hp=Math.max(0,hp-(e.isBoss?12:8));damageCooldown=e.isBoss?0.9:0.7;updateHud();if(hp===0){document.getElementById('endTitle').textContent='MIKHAIL IS DOWN';document.getElementById('endText').textContent='The ambush overwhelmed you. Restart the mission and use cover through distance and movement.';document.getElementById('end').style.display='grid'}}}}}
 if(toastT>0){toastT-=dt;if(toastT<=0)document.getElementById('toast').style.opacity=0}
