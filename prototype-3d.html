@@ -17,6 +17,7 @@
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/loaders/GLTFLoader.js';
+import { clone as cloneSkeleton } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/utils/SkeletonUtils.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101b2b);scene.fog=new THREE.FogExp2(0x101b2b,.0085);
 const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,500);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.38;document.body.appendChild(renderer.domElement);
@@ -84,7 +85,8 @@ soldierLoader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>
  source.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
  const clips=gltf.animations||[];
  const makeActor=(host,kind)=>{
-  const model=source.clone(true);model.scale.setScalar(kind==='boss'?1.08:1.0);model.rotation.y=Math.PI;model.position.set(0,0,0);
+  const fallback=host.children.filter(o=>o!==source);fallback.forEach(o=>{o.visible=false});
+  const model=cloneSkeleton(source);model.scale.setScalar(kind==='boss'?1.08:1.0);model.rotation.y=Math.PI;model.position.set(0,0,0);
   host.add(model);
   const mixer=new THREE.AnimationMixer(model);actorMixers.push(mixer);
   const find=(names)=>clips.find(c=>names.some(n=>c.name.toLowerCase().includes(n)));
@@ -92,7 +94,7 @@ soldierLoader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>
   idle.play();return {mixer,idle,walk,run,current:'idle'};
  };
  actorClips.player=makeActor(player,'player');
- for(const enemy of enemies){actorClips.enemies.push(makeActor(enemy.mesh,'enemy'))}
+ for(const enemy of enemies){enemy.actor=makeActor(enemy.mesh,enemy.isBoss?'boss':'enemy');actorClips.enemies.push(enemy.actor)}
  const boss=enemies.find(e=>e.isBoss);if(boss)boss.actor=makeActor(boss.mesh,'boss');
  window.__bloodMoneyActorsReady=true;
 },undefined,err=>{console.warn('Optional character model could not load; keeping fallback models.',err)});
