@@ -16,6 +16,7 @@
 <div id="start"><div class="card"><div class="muted">A THIRD-PERSON CRIME ACTION STORY</div><h1>BLOOD<br>MONEY</h1><p>12-MISSION 3D STORY CAMPAIGN</p><p class="muted">Twelve connected missions. Investigate the family tragedy, survive cartel attacks and decide how Mikhail's story ends.</p><button id="play">ENTER DISTRICT</button><p class="muted">Web 3D foundation · Keyboard, mouse and touch controls · Browser-based</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/loaders/GLTFLoader.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101b2b);scene.fog=new THREE.FogExp2(0x101b2b,.0085);
 const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,500);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.38;document.body.appendChild(renderer.domElement);
@@ -75,6 +76,31 @@ for(const x of [-.23,.23]){
 const strap=new THREE.Mesh(new THREE.BoxGeometry(.09,1.15,.1),new THREE.MeshStandardMaterial({color:0x8b7654,roughness:.8}));strap.position.set(-.25,1.32,-.28);strap.rotation.z=-.25;player.add(strap);
 const gun=new THREE.Mesh(new THREE.BoxGeometry(.13,.13,.8),new THREE.MeshStandardMaterial({color:0x8995a0,metalness:.85,roughness:.25}));gun.position.set(.48,1.42,-.5);player.add(gun);
 player.scale.setScalar(1.12);player.position.set(0,0,78);scene.add(player);
+const actorMixers=[];
+const actorClips={player:null,enemies:[]};
+const soldierLoader=new GLTFLoader();
+soldierLoader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
+ const source=gltf.scene;
+ source.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ const clips=gltf.animations||[];
+ const makeActor=(host,kind)=>{
+  const model=source.clone(true);model.scale.setScalar(kind==='boss'?1.08:1.0);model.rotation.y=Math.PI;model.position.set(0,0,0);
+  host.add(model);
+  const mixer=new THREE.AnimationMixer(model);actorMixers.push(mixer);
+  const find=(names)=>clips.find(c=>names.some(n=>c.name.toLowerCase().includes(n)));
+  const idle=mixer.clipAction(find(['idle'])||clips[0]);const walk=mixer.clipAction(find(['walk'])||find(['run'])||clips[0]);const run=mixer.clipAction(find(['run'])||find(['walk'])||clips[0]);
+  idle.play();return {mixer,idle,walk,run,current:'idle'};
+ };
+ actorClips.player=makeActor(player,'player');
+ for(const enemy of enemies){actorClips.enemies.push(makeActor(enemy.mesh,'enemy'))}
+ const boss=enemies.find(e=>e.isBoss);if(boss)boss.actor=makeActor(boss.mesh,'boss');
+ window.__bloodMoneyActorsReady=true;
+},undefined,err=>{console.warn('Optional character model could not load; keeping fallback models.',err)});
+function setActorMotion(actor,moving,running=false){
+ if(!actor)return;const next=moving?(running?'run':'walk'):'idle';
+ if(actor.current===next)return;
+ actor[actor.current]?.fadeOut(.18);actor[next]?.reset().fadeIn(.18).play();actor.current=next;
+}
 const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:0xffd58a,transparent:true,opacity:0}));
 muzzle.position.set(.48,1.42,-.96);player.add(muzzle);
 const shotLines=[];
@@ -171,14 +197,14 @@ lookZone.addEventListener('pointermove',e=>{if(e.pointerId!==lookPointer)return;
 function stopLook(e){if(e.pointerId===lookPointer)lookPointer=null}
 lookZone.addEventListener('pointerup',stopLook);lookZone.addEventListener('pointercancel',stopLook);
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);if(started){autoSaveClock+=dt;if(autoSaveClock>=5){autoSaveClock=0;saveCampaign();}const [f,s]=moveInput(),speed=(keys.ShiftLeft||keys.ShiftRight)?10:6.2;damageCooldown=Math.max(0,damageCooldown-dt);if(reloadTimer>0){reloadTimer=Math.max(0,reloadTimer-dt);if(reloadTimer===0){const n=Math.min(12-ammo,reserve);ammo+=n;reserve-=n;updateHud();notify('Reload complete')}}if(driving){if(f!==0)carSpeed=THREE.MathUtils.clamp(carSpeed+f*13*dt,-9,22);else carSpeed*=Math.pow(.12,dt);yaw-=s*THREE.MathUtils.clamp(Math.abs(carSpeed)/12,0,1)*1.55*dt;vehicle.rotation.y=yaw;vehicle.position.x=THREE.MathUtils.clamp(vehicle.position.x-Math.sin(yaw)*carSpeed*dt,-10,10);vehicle.position.z=THREE.MathUtils.clamp(vehicle.position.z-Math.cos(yaw)*carSpeed*dt,-98,90);player.position.copy(vehicle.position)}else{const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));player.position.addScaledVector(forward,f*speed*dt);player.position.addScaledVector(right,s*speed*dt);player.position.x=THREE.MathUtils.clamp(player.position.x,-10,10);player.position.z=THREE.MathUtils.clamp(player.position.z,-98,90);player.rotation.y=yaw;
-const moving=Math.min(1,Math.abs(f)+Math.abs(s)),walk=Math.sin(clock.elapsedTime*10)*.62*moving;
+const moving=Math.min(1,Math.abs(f)+Math.abs(s)),walk=Math.sin(clock.elapsedTime*10)*.62*moving;setActorMotion(actorClips.player,moving>0.05,!!(keys.ShiftLeft||keys.ShiftRight));for(const mixer of actorMixers)mixer.update(dt);
 playerLegs[0].rotation.x=walk;playerLegs[1].rotation.x=-walk;
 playerArms[0].rotation.x=-walk*.55;playerArms[1].rotation.x=walk*.55;
 player.position.y=moving*.045*Math.abs(Math.sin(clock.elapsedTime*20));
 }
 const focus=driving?vehicle.position:player.position;const target=new THREE.Vector3(focus.x,focus.y+(driving?2.6:2.1),focus.z);const offset=driving?new THREE.Vector3(Math.sin(yaw)*8,5.2,Math.cos(yaw)*8+7):new THREE.Vector3(Math.sin(yaw)*4.2,2.85,Math.cos(yaw)*4.2+3.5);camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(yaw)*2,pitch*4,-Math.cos(yaw)*3)));
 for(let i=0;i<rainN;i++){rainPos[i*3+1]-=22*dt;if(rainPos[i*3+1]<0){rainPos[i*3+1]=35;rainPos[i*3]=player.position.x+(Math.random()-.5)*100;rainPos[i*3+2]=player.position.z+(Math.random()-.5)*110}}rainGeo.attributes.position.needsUpdate=true;rain.position.set(player.position.x,0,player.position.z);
-for(const e of enemies)if(e.alive){e.fire-=dt;const d=e.mesh.position.distanceTo(player.position);if(e.isBoss&&d<30&&d>7){const v=new THREE.Vector3(player.position.x-e.mesh.position.x,0,player.position.z-e.mesh.position.z).normalize();e.mesh.position.addScaledVector(v,dt*1.05)}if(d<(e.isBoss?30:24)){e.mesh.lookAt(player.position.x,0,player.position.z);if(e.fire<=0){e.fire=e.isBoss?1.65:2.4;if(damageCooldown<=0){hp=Math.max(0,hp-(e.isBoss?12:8));damageCooldown=e.isBoss?0.9:0.7;updateHud();if(hp===0){document.getElementById('endTitle').textContent='MIKHAIL IS DOWN';document.getElementById('endText').textContent='The ambush overwhelmed you. Restart the mission and use cover through distance and movement.';document.getElementById('end').style.display='grid'}}}}}
+for(const e of enemies)if(e.alive){e.fire-=dt;const d=e.mesh.position.distanceTo(player.position);if(e.actor)setActorMotion(e.actor,d>3&&d<24,false);if(e.isBoss&&d<30&&d>7){const v=new THREE.Vector3(player.position.x-e.mesh.position.x,0,player.position.z-e.mesh.position.z).normalize();e.mesh.position.addScaledVector(v,dt*1.05)}if(d<(e.isBoss?30:24)){e.mesh.lookAt(player.position.x,0,player.position.z);if(e.fire<=0){e.fire=e.isBoss?1.65:2.4;if(damageCooldown<=0){hp=Math.max(0,hp-(e.isBoss?12:8));damageCooldown=e.isBoss?0.9:0.7;updateHud();if(hp===0){document.getElementById('endTitle').textContent='MIKHAIL IS DOWN';document.getElementById('endText').textContent='The ambush overwhelmed you. Restart the mission and use cover through distance and movement.';document.getElementById('end').style.display='grid'}}}}}
 if(muzzle.material.opacity>0){muzzle.material.opacity=Math.max(0,muzzle.material.opacity-dt*9)}
 for(let i=shotLines.length-1;i>=0;i--){const fx=shotLines[i];fx.life-=dt;if(fx.line.material){fx.line.material.opacity=Math.max(0,fx.life*8)}if(fx.life<=0){scene.remove(fx.line);fx.line.geometry?.dispose?.();fx.line.material?.dispose?.();shotLines.splice(i,1)}}
 if(toastT>0){toastT-=dt;if(toastT<=0)document.getElementById('toast').style.opacity=0}
