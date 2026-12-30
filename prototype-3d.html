@@ -66,14 +66,25 @@ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.86,7,12),coatMat);body.
 const chest=new THREE.Mesh(new THREE.BoxGeometry(.72,.58,.48),new THREE.MeshStandardMaterial({color:0x263747,roughness:.85}));chest.position.set(0,1.35,-.03);player.add(chest);
 const head=new THREE.Mesh(new THREE.SphereGeometry(.29,18,14),skinMat);head.position.y=2.02;head.castShadow=true;player.add(head);
 const hair=new THREE.Mesh(new THREE.SphereGeometry(.3,16,10,0,Math.PI*2,0,Math.PI*.52),darkMat);hair.position.set(0,2.1,0);player.add(hair);
+const playerLegs=[],playerArms=[];
 for(const x of [-.23,.23]){
- const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.58,4,8),darkMat);leg.position.set(x,.48,0);player.add(leg);
+ const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.58,5,10),darkMat);leg.position.set(x,.48,0);player.add(leg);playerLegs.push(leg);
  const boot=new THREE.Mesh(new THREE.BoxGeometry(.28,.16,.42),darkMat);boot.position.set(x,.12,-.08);player.add(boot);
- const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.58,4,8),coatMat);arm.position.set(x*.0+(x<0?-.53:.53),1.25,-.05);arm.rotation.z=x<0?-.22:.22;player.add(arm);
+ const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.58,5,10),coatMat);arm.position.set(x<0?-.53:.53,1.25,-.05);arm.rotation.z=x<0?-.22:.22;player.add(arm);playerArms.push(arm);
 }
 const strap=new THREE.Mesh(new THREE.BoxGeometry(.09,1.15,.1),new THREE.MeshStandardMaterial({color:0x8b7654,roughness:.8}));strap.position.set(-.25,1.32,-.28);strap.rotation.z=-.25;player.add(strap);
 const gun=new THREE.Mesh(new THREE.BoxGeometry(.13,.13,.8),new THREE.MeshStandardMaterial({color:0x8995a0,metalness:.85,roughness:.25}));gun.position.set(.48,1.42,-.5);player.add(gun);
 player.scale.setScalar(1.12);player.position.set(0,0,78);scene.add(player);
+const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:0xffd58a,transparent:true,opacity:0}));
+muzzle.position.set(.48,1.42,-.96);player.add(muzzle);
+const shotLines=[];
+function makeShotEffect(from,to,hitColor=0xffc36d){
+ const geo=new THREE.BufferGeometry().setFromPoints([from.clone(),to.clone()]);
+ const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffd58a,transparent:true,opacity:.95}));
+ scene.add(line);shotLines.push({line,life:.11});
+ const spark=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),new THREE.MeshBasicMaterial({color:hitColor}));
+ spark.position.copy(to);scene.add(spark);shotLines.push({line:spark,life:.16});
+}
 // Drivable street car: sculpted body, curved canopy, four rubber wheels, chrome trim and emissive lamps.
 const vehicle=new THREE.Group();
 const carPaint=new THREE.MeshPhysicalMaterial({color:0x183d56,metalness:.82,roughness:.24,clearcoat:1,clearcoatRoughness:.16});
@@ -123,7 +134,28 @@ function notify(t){const el=document.getElementById('toast');el.textContent=t;el
 
 function moveInput(){let f=(keys.KeyW||keys.ArrowUp||touch.forward?1:0)-(keys.KeyS||keys.ArrowDown||touch.back?1:0),s=(keys.KeyD||keys.ArrowRight||touch.right?1:0)-(keys.KeyA||keys.ArrowLeft||touch.left?1:0);return [f,s]}
 function interact(){if(!started||missionDone||hp<=0)return;if(driving){notify('Exit the vehicle before inspecting evidence');return}let best=-1,dist=4;for(let i=0;i<clues.length;i++)if(clueMeshes[i].visible){const d=player.position.distanceTo(clues[i]);if(d<dist){dist=d;best=i}}if(best>=0){clueMeshes[best].visible=false;found++;notify('Objective secured · '+found+'/3');updateHud();saveCampaign();return}if(found===3&&missionIndex===11&&enemies.some(e=>e.isBoss&&e.alive)){notify('Defeat the Mastermind before extraction');return}if(found===3&&player.position.distanceTo(exitMarker.position)<5){notify('MISSION COMPLETE');completeMission();return}notify(found===3?'Move closer to the green extraction marker.':'Move closer to an objective marker.')}
-function shoot(){if(!started||missionDone||hp<=0||driving||reloadTimer>0)return;if(ammo<=0){notify('Press R to reload');return}ammo--;updateHud();saveCampaign();const dir=new THREE.Vector3(0,0,-1).applyEuler(camera.rotation).normalize();ray.set(camera.position,dir);const targets=enemies.filter(e=>e.alive).map(e=>e.mesh);const hit=ray.intersectObjects(targets,true)[0];if(hit){let node=hit.object,enemy=null;while(node&&!enemy){enemy=enemies.find(e=>e.alive&&e.mesh===node);node=node.parent}if(enemy){enemy.hp--;if(enemy.hp<=0){enemy.alive=false;enemy.mesh.visible=false;notify(enemy.isBoss?"THE MASTERMIND IS DOWN":"Hostile neutralised")}else notify(enemy.isBoss?"Mastermind hit":"Target hit")}}else notify("Shot fired");updateHud();}
+function shoot(){
+ if(!started||missionDone||hp<=0||driving||reloadTimer>0)return;
+ if(ammo<=0){notify('Press R to reload');return}
+ ammo--;updateHud();saveCampaign();
+ const dir=new THREE.Vector3(0,0,-1).applyEuler(camera.rotation).normalize();
+ ray.set(camera.position,dir);
+ const targets=enemies.filter(e=>e.alive).map(e=>e.mesh);
+ const hit=ray.intersectObjects(targets,true)[0];
+ const end=hit?hit.point.clone():camera.position.clone().addScaledVector(dir,75);
+ makeShotEffect(camera.position.clone().add(new THREE.Vector3(.28,-.22,0)),end,hit?0xffd18a:0x9bc8ff);
+ muzzle.material.opacity=1;
+ if(hit){
+  let node=hit.object,enemy=null;
+  while(node&&!enemy){enemy=enemies.find(e=>e.alive&&e.mesh===node);node=node.parent}
+  if(enemy){
+   enemy.hp--;enemy.mesh.position.addScaledVector(dir,.22);
+   if(enemy.hp<=0){enemy.alive=false;enemy.mesh.visible=false;notify(enemy.isBoss?"THE MASTERMIND IS DOWN":"Hostile neutralised")}
+   else notify(enemy.isBoss?"Mastermind hit":"Target hit");
+  }
+ }else notify("Shot fired");
+ updateHud();
+}
 function start(){started=true;document.getElementById('start').style.display='none';let saved=null;try{saved=JSON.parse(localStorage.getItem('blood-money-3d-campaign')||'null')}catch(e){}if(saved&&Number.isInteger(saved.missionIndex)){missionIndex=Math.max(0,Math.min(11,saved.missionIndex));storyChoices=saved.storyChoices||{};pendingCampaignSave=saved}loadMission(missionIndex);if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.();clock.start()}
 document.getElementById('play').onclick=start;document.getElementById('retry').onclick=()=>restartRun();function restartRun(){loadMission(missionIndex);started=true;document.getElementById('start').style.display='none';clock.start()}
 document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
@@ -138,10 +170,17 @@ lookZone.addEventListener('pointerdown',e=>{if(!started||e.pointerType==='mouse'
 lookZone.addEventListener('pointermove',e=>{if(e.pointerId!==lookPointer)return;const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;lastLookX=e.clientX;lastLookY=e.clientY;yaw-=dx*.006;pitch=Math.max(-.55,Math.min(.25,pitch-dy*.004))});
 function stopLook(e){if(e.pointerId===lookPointer)lookPointer=null}
 lookZone.addEventListener('pointerup',stopLook);lookZone.addEventListener('pointercancel',stopLook);
-function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);if(started){autoSaveClock+=dt;if(autoSaveClock>=5){autoSaveClock=0;saveCampaign();}const [f,s]=moveInput(),speed=(keys.ShiftLeft||keys.ShiftRight)?10:6.2;damageCooldown=Math.max(0,damageCooldown-dt);if(reloadTimer>0){reloadTimer=Math.max(0,reloadTimer-dt);if(reloadTimer===0){const n=Math.min(12-ammo,reserve);ammo+=n;reserve-=n;updateHud();notify('Reload complete')}}if(driving){if(f!==0)carSpeed=THREE.MathUtils.clamp(carSpeed+f*13*dt,-9,22);else carSpeed*=Math.pow(.12,dt);yaw-=s*THREE.MathUtils.clamp(Math.abs(carSpeed)/12,0,1)*1.55*dt;vehicle.rotation.y=yaw;vehicle.position.x=THREE.MathUtils.clamp(vehicle.position.x-Math.sin(yaw)*carSpeed*dt,-10,10);vehicle.position.z=THREE.MathUtils.clamp(vehicle.position.z-Math.cos(yaw)*carSpeed*dt,-98,90);player.position.copy(vehicle.position)}else{const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));player.position.addScaledVector(forward,f*speed*dt);player.position.addScaledVector(right,s*speed*dt);player.position.x=THREE.MathUtils.clamp(player.position.x,-10,10);player.position.z=THREE.MathUtils.clamp(player.position.z,-98,90);player.rotation.y=yaw}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);if(started){autoSaveClock+=dt;if(autoSaveClock>=5){autoSaveClock=0;saveCampaign();}const [f,s]=moveInput(),speed=(keys.ShiftLeft||keys.ShiftRight)?10:6.2;damageCooldown=Math.max(0,damageCooldown-dt);if(reloadTimer>0){reloadTimer=Math.max(0,reloadTimer-dt);if(reloadTimer===0){const n=Math.min(12-ammo,reserve);ammo+=n;reserve-=n;updateHud();notify('Reload complete')}}if(driving){if(f!==0)carSpeed=THREE.MathUtils.clamp(carSpeed+f*13*dt,-9,22);else carSpeed*=Math.pow(.12,dt);yaw-=s*THREE.MathUtils.clamp(Math.abs(carSpeed)/12,0,1)*1.55*dt;vehicle.rotation.y=yaw;vehicle.position.x=THREE.MathUtils.clamp(vehicle.position.x-Math.sin(yaw)*carSpeed*dt,-10,10);vehicle.position.z=THREE.MathUtils.clamp(vehicle.position.z-Math.cos(yaw)*carSpeed*dt,-98,90);player.position.copy(vehicle.position)}else{const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));player.position.addScaledVector(forward,f*speed*dt);player.position.addScaledVector(right,s*speed*dt);player.position.x=THREE.MathUtils.clamp(player.position.x,-10,10);player.position.z=THREE.MathUtils.clamp(player.position.z,-98,90);player.rotation.y=yaw;
+const moving=Math.min(1,Math.abs(f)+Math.abs(s)),walk=Math.sin(clock.elapsedTime*10)*.62*moving;
+playerLegs[0].rotation.x=walk;playerLegs[1].rotation.x=-walk;
+playerArms[0].rotation.x=-walk*.55;playerArms[1].rotation.x=walk*.55;
+player.position.y=moving*.045*Math.abs(Math.sin(clock.elapsedTime*20));
+}
 const focus=driving?vehicle.position:player.position;const target=new THREE.Vector3(focus.x,focus.y+(driving?2.6:2.1),focus.z);const offset=driving?new THREE.Vector3(Math.sin(yaw)*8,5.2,Math.cos(yaw)*8+7):new THREE.Vector3(Math.sin(yaw)*4.2,2.85,Math.cos(yaw)*4.2+3.5);camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(yaw)*2,pitch*4,-Math.cos(yaw)*3)));
 for(let i=0;i<rainN;i++){rainPos[i*3+1]-=22*dt;if(rainPos[i*3+1]<0){rainPos[i*3+1]=35;rainPos[i*3]=player.position.x+(Math.random()-.5)*100;rainPos[i*3+2]=player.position.z+(Math.random()-.5)*110}}rainGeo.attributes.position.needsUpdate=true;rain.position.set(player.position.x,0,player.position.z);
 for(const e of enemies)if(e.alive){e.fire-=dt;const d=e.mesh.position.distanceTo(player.position);if(e.isBoss&&d<30&&d>7){const v=new THREE.Vector3(player.position.x-e.mesh.position.x,0,player.position.z-e.mesh.position.z).normalize();e.mesh.position.addScaledVector(v,dt*1.05)}if(d<(e.isBoss?30:24)){e.mesh.lookAt(player.position.x,0,player.position.z);if(e.fire<=0){e.fire=e.isBoss?1.65:2.4;if(damageCooldown<=0){hp=Math.max(0,hp-(e.isBoss?12:8));damageCooldown=e.isBoss?0.9:0.7;updateHud();if(hp===0){document.getElementById('endTitle').textContent='MIKHAIL IS DOWN';document.getElementById('endText').textContent='The ambush overwhelmed you. Restart the mission and use cover through distance and movement.';document.getElementById('end').style.display='grid'}}}}}
+if(muzzle.material.opacity>0){muzzle.material.opacity=Math.max(0,muzzle.material.opacity-dt*9)}
+for(let i=shotLines.length-1;i>=0;i--){const fx=shotLines[i];fx.life-=dt;if(fx.line.material){fx.line.material.opacity=Math.max(0,fx.life*8)}if(fx.life<=0){scene.remove(fx.line);fx.line.geometry?.dispose?.();fx.line.material?.dispose?.();shotLines.splice(i,1)}}
 if(toastT>0){toastT-=dt;if(toastT<=0)document.getElementById('toast').style.opacity=0}
 for(const m of clueMeshes)m.rotation.y+=dt*.7;exitMarker.rotation.y+=dt*.5;if(found===3&&player.position.distanceTo(exitMarker.position)<5&&!missionDone&&toastT<=0)notify('Press E / USE to extract');
 }renderer.render(scene,camera)}
