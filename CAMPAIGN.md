@@ -1,5 +1,7 @@
 # BLOOD MONEY — Full Campaign v1
 
+> **Note:** the playable game follows the story in `js/story.js`, where the antagonist is the former private detective (THE MASTERMIND). The Viktor Saranov material below is an earlier draft, kept for reference.
+
 > Production campaign specification for the browser-first prototype. The story, characters and locations are fictional. This file is the source of truth for mission order, objectives, story reveals and endings.
 
 ## Campaign structure
