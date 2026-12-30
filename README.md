@@ -7,7 +7,7 @@ A browser-first crime-action project. The repository contains two playable build
 - **[Play the 3D build](prototype-3d.html)** — third-person 3D prototype with keyboard/mouse and mobile touch controls. This is the experimental 3D campaign.
 - **[Play the story campaign](index.html)** — top-down 2D campaign with all 12 missions, bilingual story dialogue, mission-specific layouts, combat, checkpoints, story decisions and four endings.
 
-For a published website, enable GitHub Pages in **Settings → Pages → Deploy from a branch → main → /(root)**. Once GitHub Pages finishes deploying, open the Pages URL and choose a build from the menu. You can also test by downloading the repository ZIP and serving the files through a local static web server. The 3D build loads Three.js from a CDN and needs an internet connection.
+For browser testing, publish this repository with GitHub Pages. A deployment workflow is included at `.github/workflows/pages.yml` and runs on every push to `main`. In GitHub, open **Settings → Pages** and set **Build and deployment → Source → GitHub Actions** if it is not already selected. Then open **Actions** and wait for **Deploy BLOOD MONEY to GitHub Pages** to finish successfully. The site root opens the 2D story campaign (`index.html`); open `prototype-3d.html` at the same site URL for the 3D build. Both builds need an internet connection; the 3D build loads Three.js from a CDN.
 
 ## 3D build controls
 
